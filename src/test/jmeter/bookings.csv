@@ -1,0 +1,11 @@
+firstname,lastname,totalprice,depositpaid,checkin,checkout,additionalneeds
+James,Brown,111,true,2024-01-01,2024-01-05,Breakfast
+Mary,Johnson,250,true,2024-02-10,2024-02-15,Lunch
+Robert,Williams,180,false,2024-03-01,2024-03-03,None
+Patricia,Jones,320,true,2024-04-15,2024-04-20,Dinner
+Michael,Davis,150,true,2024-05-01,2024-05-04,Breakfast
+Jennifer,Miller,200,false,2024-06-10,2024-06-14,None
+David,Wilson,275,true,2024-07-01,2024-07-06,Lunch
+Linda,Moore,190,true,2024-08-15,2024-08-18,Breakfast
+William,Taylor,310,false,2024-09-01,2024-09-05,Dinner
+Elizabeth,Anderson,165,true,2024-10-10,2024-10-13,None

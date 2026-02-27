@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.restfulbooker</groupId>
+    <artifactId>jmeter-performance-testing-framework</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>JMeter Performance Testing Framework</name>
+    <description>JMeter performance testing framework for Restful-Booker API</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <jmeter.maven.plugin.version>3.8.0</jmeter.maven.plugin.version>
+        <jmeter.test.file>booking-crud.jmx</jmeter.test.file>
+        <base.url>restful-booker.herokuapp.com</base.url>
+        <threads>5</threads>
+        <rampup>5</rampup>
+        <duration>30</duration>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.lazerycode.jmeter</groupId>
+                <artifactId>jmeter-maven-plugin</artifactId>
+                <version>${jmeter.maven.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>configuration</id>
+                        <goals>
+                            <goal>configure</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>jmeter-tests</id>
+                        <goals>
+                            <goal>jmeter</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>jmeter-check-results</id>
+                        <goals>
+                            <goal>results</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <testFilesIncluded>
+                        <jMeterTestFile>${jmeter.test.file}</jMeterTestFile>
+                    </testFilesIncluded>
+                    <propertiesUser>
+                        <base.url>${base.url}</base.url>
+                        <threads>${threads}</threads>
+                        <rampup>${rampup}</rampup>
+                        <duration>${duration}</duration>
+                    </propertiesUser>
+                    <resultsFileFormat>csv</resultsFileFormat>
+                    <generateReports>true</generateReports>
+                    <ignoreResultFailures>true</ignoreResultFailures>
+                    <testFilesDirectory>${project.basedir}/src/test/jmeter</testFilesDirectory>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>smoke</id>
+            <properties>
+                <threads>5</threads>
+                <rampup>5</rampup>
+                <duration>30</duration>
+            </properties>
+        </profile>
+        <profile>
+            <id>load</id>
+            <properties>
+                <threads>50</threads>
+                <rampup>60</rampup>
+                <duration>300</duration>
+            </properties>
+        </profile>
+        <profile>
+            <id>stress</id>
+            <properties>
+                <threads>200</threads>
+                <rampup>120</rampup>
+                <duration>300</duration>
+            </properties>
+        </profile>
+    </profiles>
+</project>

@@ -1,0 +1,36 @@
+# Compiled class files
+target/
+*.class
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports and results (keep directories, ignore contents)
+reports/*
+!reports/.gitkeep
+results/*
+!results/.gitkeep
+
+# JMeter logs
+jmeter.log
+*.jtl
+
+# Logs
+*.log
